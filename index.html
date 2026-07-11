@@ -185,8 +185,34 @@ footer{background:var(--navy-deep);border-top:1px solid var(--line);padding:60px
 /* ===== MOBILE ===== */
 @media(max-width:900px){
   .nav-links{display:none}
+  .nav-links.open{display:flex;position:fixed;top:64px;left:0;right:0;background:rgba(9,18,33,.97);flex-direction:column;padding:24px 30px;gap:20px;z-index:199;border-bottom:1px solid var(--line)}
+  .nav-links.open a{font-size:1rem}
   .nav-toggle{display:block}
+  .nav-call{display:none}
   .qb-inner{align-items:flex-start}
+}
+@media(max-width:640px){
+  .wrap{padding:0 20px}
+  nav{height:64px}
+  .brand img{height:42px}
+  section{padding:64px 0}
+  .section-head{margin-bottom:36px}
+  .hero{min-height:92svh;padding-bottom:9vh}
+  .hero-content{padding-top:100px}
+  .hero-sub{font-size:.98rem;margin-top:16px}
+  .hero-actions{margin-top:26px;gap:10px}
+  .btn{padding:14px 20px;flex:1;justify-content:center}
+  .hc-handle{top:64px}
+  .trust-inner{gap:12px 24px;padding:18px 20px;justify-content:flex-start}
+  .trust-item{font-size:.78rem}
+  .svc-index{font-size:2rem;margin-bottom:18px}
+  .svc-body h3{font-size:1.45rem}
+  .gal-grid{gap:14px}
+  .tm-card{padding:28px 24px}
+  .qform{padding:26px 22px}
+  .qf-type{flex-direction:column;gap:8px}
+  .qb-logo{height:52px}
+  .foot-top{gap:28px}
 }
 </style>
 </head>
@@ -434,10 +460,19 @@ window.addEventListener('scroll', () => {
   nav.classList.toggle('scrolled', window.scrollY > 40);
 });
 
-// Mobile nav toggle (simple: scroll to contact as fallback menu)
-document.getElementById('navToggle').addEventListener('click', () => {
-  document.querySelector('.nav-links').style.cssText = 'display:flex;position:fixed;top:64px;left:0;right:0;background:rgba(9,18,33,.97);flex-direction:column;padding:24px 30px;gap:20px;z-index:199;border-bottom:1px solid var(--line)';
-});
+// Mobile nav toggle
+(function(){
+  const toggle = document.getElementById('navToggle');
+  const links = document.querySelector('.nav-links');
+  toggle.addEventListener('click', () => {
+    const open = links.classList.toggle('open');
+    toggle.innerHTML = open ? '&times;' : '&#9776;';
+  });
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    links.classList.remove('open');
+    toggle.innerHTML = '&#9776;';
+  }));
+})();
 
 // Hero drag-to-compare
 (function(){
